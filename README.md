@@ -77,12 +77,6 @@ The policy asks for green earlier when the queue in front of the ambulance is lo
 - At 8,000 vehicles per hour the network is close to saturation. SUMO moved 9 stuck vehicles forward ("teleports") across the 160 runs at that level, against 1 at the two lower levels, and one ambulance trip under fixed-time signals did not finish within the hour.
 - The simulation leaves out things that matter in practice, such as drivers pulling aside for a siren, pedestrians, and the safety checks a real preemption system needs.
 
-## Related work
-
-Reinforcement learning for emergency vehicle passage is an active research topic. A well-known example is EMVLight, which combines dynamic routing of the emergency vehicle with signal control [1]. This repository is a small, self-contained study of the priority decision only, with a fixed route.
-
-[1] H. Su, Y. D. Zhong, B. Dey and A. Chakraborty, "EMVLight: A Decentralized Reinforcement Learning Framework for Efficient Passage of Emergency Vehicles," AAAI Conference on Artificial Intelligence, 2022. arXiv:2109.05429.
-
 ## How to run
 
 On Windows, double-click `setup_env.bat` once. It creates a private environment in the `.venv` folder and installs the packages there, including SUMO itself, so your main Python setup is not changed. Then double-click `run_demo.bat` to watch the learned policy in the SUMO window.
