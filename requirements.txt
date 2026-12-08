@@ -1,0 +1,7 @@
+numpy
+pillow>=10.0
+matplotlib
+eclipse-sumo
+traci
+sumolib
+pytest
