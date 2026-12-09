@@ -116,6 +116,22 @@ media/                demo GIF and video
 tests/                basic checks
 ```
 
+## How to cite
+
+If you use this code or build on this work, in a paper or anywhere else, please cite it:
+
+```bibtex
+@software{younas2026emergencycorridor,
+  author  = {Younas, Muhammad Zeeshan},
+  title   = {Emergency Vehicle Corridor: Rule-Based Preemption versus a Learned Priority Policy},
+  year    = {2026},
+  version = {1.0.0},
+  url     = {https://github.com/MZeeshan7474/emergency-vehicle-corridor-sumo}
+}
+```
+
+GitHub also shows a "Cite this repository" button on this page, generated from `CITATION.cff`.
+
 ## Author
 
 Muhammad Zeeshan Younas, Southern Methodist University

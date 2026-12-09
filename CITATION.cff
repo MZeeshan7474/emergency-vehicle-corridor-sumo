@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "Emergency Vehicle Corridor: Rule-Based Preemption versus a Learned Priority Policy"
+abstract: >-
+  A SUMO simulation of an ambulance crossing a city grid, comparing signal preemption rules with a learned priority policy.
+authors:
+  - family-names: Younas
+    given-names: Muhammad Zeeshan
+    orcid: "https://orcid.org/0000-0002-5245-9812"
+version: 1.0.0
+date-released: "2026-12-08"
+repository-code: "https://github.com/MZeeshan7474/emergency-vehicle-corridor-sumo"
+keywords:
+  - reinforcement learning
+  - traffic signal control
+  - emergency vehicle preemption
+  - SUMO
