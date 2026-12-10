@@ -1,6 +1,6 @@
 # Emergency Vehicle Corridor: Rule-Based Preemption versus a Learned Priority Policy
 
-A SUMO simulation of ambulances crossing a signalised city grid. The traffic signals give the ambulance priority, and the project measures two things that pull against each other: how fast the ambulance gets through, and how much delay that causes for everyone else.
+A SUMO [1] simulation of ambulances crossing a signalised city grid. The traffic signals give the ambulance priority, and the project measures two things that pull against each other: how fast the ambulance gets through, and how much delay that causes for everyone else.
 
 ![Adaptive signals without priority (top) and the learned priority policy (bottom)](media/ambulance_top_bottom.gif)
 
@@ -50,7 +50,7 @@ The practical point is that one trained policy held the frontier at all three de
 **Priority for the ambulance**
 
 - *No priority.*
-- *Distance rule:* the signal turns green for the ambulance once it is within D metres. This is the standard form of signal preemption. Tested with D from 50 to 400 m.
+- *Distance rule:* the signal turns green for the ambulance once it is within D metres. Emergency vehicle preemption gives an approaching emergency vehicle a green light [2], and this rule is the simplest form of it tested here. Tested with D from 50 to 400 m.
 - *Queue rule:* the signal turns green early enough for the queue in front of the ambulance to drive off, plus a safety margin. Tested with margins of 5, 10 and 20 s.
 - *Own approach variants:* the same two rules, but the green goes only to the ambulance's approach, so left-turning vehicles do not block its lane.
 - *Learned policy:* a neural network shared by all signals. Every 5 s, for each of the next four signals on the ambulance's route, it chooses between leaving the signal to the adaptive plan, giving green to the ambulance's direction, and giving green to its approach only.
@@ -59,7 +59,7 @@ The practical point is that one trained policy held the frontier at all three de
 
 Each decision uses 14 numbers about one signal: the distance and arrival time of the ambulance, how many signals lie between them, the queue in front of the ambulance, the queue on the cross street, the current phase, the room after the junction, and the ambulance's speed.
 
-It is trained with PPO (`train.py`). The reward penalises the time during which the ambulance is slower than on an empty road, and the queues at the signal, including the 40 s after the ambulance has passed. Training mixes the three demand levels and takes about 20 minutes on a two-core CPU with libsumo. The network, backpropagation and the Adam optimiser are written in plain NumPy (`evc/policy.py`).
+It is trained with PPO [3] (`train.py`). The reward penalises the time during which the ambulance is slower than on an empty road, and the queues at the signal, including the 40 s after the ambulance has passed. Training mixes the three demand levels and takes about 20 minutes on a two-core CPU with libsumo. The network, backpropagation and the Adam optimiser [4] are written in plain NumPy (`evc/policy.py`).
 
 ![Training curve](results/training.png)
 
@@ -115,6 +115,16 @@ results/              CSV files and figures
 media/                demo GIF and video
 tests/                basic checks
 ```
+
+## References
+
+[1] P. A. Lopez, M. Behrisch, L. Bieker-Walz, J. Erdmann, Y.-P. Flotterod, R. Hilbrich, L. Lucken, J. Rummel, P. Wagner and E. Wiessner, "Microscopic Traffic Simulation using SUMO," IEEE International Conference on Intelligent Transportation Systems (ITSC), pp. 2575-2582, 2018. https://doi.org/10.1109/ITSC.2018.8569938
+
+[2] Federal Highway Administration, "Traffic Signal Preemption for Emergency Vehicles: A Cross-Cutting Study," U.S. Department of Transportation, January 2006. https://rosap.ntl.bts.gov/view/dot/3655
+
+[3] J. Schulman, F. Wolski, P. Dhariwal, A. Radford and O. Klimov, "Proximal Policy Optimization Algorithms," arXiv:1707.06347, 2017. https://arxiv.org/abs/1707.06347
+
+[4] D. P. Kingma and J. Ba, "Adam: A Method for Stochastic Optimization," International Conference on Learning Representations (ICLR), 2015. https://arxiv.org/abs/1412.6980
 
 ## How to cite
 
